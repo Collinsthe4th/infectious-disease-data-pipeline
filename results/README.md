@@ -1,6 +1,6 @@
 # Results
 
-> **Real NCDC data, as of 06 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
+> **Real NCDC data, as of 07 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
 
 This page is rebuilt automatically after every database load, so every number below comes from the database at the time of writing. The research questions (RQ1 to RQ4) are the ones in the thesis.
 
@@ -23,12 +23,13 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 19 recorded runs, 15 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 20 recorded runs, 16 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
 | 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 | 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
 | 2026-12-04 06:04 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
@@ -38,7 +39,6 @@ Table 2- The ten most recent pipeline runs
 | 2026-11-29 14:18 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 102 |
 | 2026-11-28 14:14 | daily_check | success | 1 | 1 | 1 | 0 | 0 | 0 | 90 |
 | 2026-11-27 15:07 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 85 |
-| 2026-11-26 15:18 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
 
 
 ## 3. Data quality
@@ -145,7 +145,7 @@ Table 7- Lassa fever: MASE by method and weeks ahead
 | SVR | 0.594 | 0.685 | 0.722 | 0.792 |
 | Negative binomial | 0.606 | 0.722 | 0.763 | 0.808 |
 | SARIMA | 0.636 | 0.740 | 0.831 | 0.886 |
-| Random Forest | 0.650 | 0.741 | 0.765 | 0.701 |
+| Random Forest | 0.651 | 0.742 | 0.765 | 0.700 |
 | Gradient Boosting | 0.665 | 0.715 | 0.753 | 0.788 |
 | XGBoost | 0.700 | 0.704 | 0.725 | 0.809 |
 | Seasonal naive | 1.109 | 1.117 | 1.138 | 1.142 |
@@ -159,7 +159,7 @@ Table 8- Lassa fever: one-week-ahead accuracy and Diebold-Mariano test against S
 |---|---|---|---|---|---|
 | SVR | 7.153 | 9.289 | 0.594 | -1.282 | 0.205 |
 | Negative binomial | 7.294 | 9.656 | 0.606 | -1.054 | 0.297 |
-| Random Forest | 7.829 | 9.592 | 0.650 | -0.744 | 0.460 |
+| Random Forest | 7.838 | 9.610 | 0.651 | -0.733 | 0.467 |
 | Gradient Boosting | 8.002 | 10.073 | 0.665 | -0.474 | 0.638 |
 | XGBoost | 8.421 | 10.386 | 0.700 | -0.268 | 0.790 |
 | Seasonal naive | 13.345 | 18.282 | 1.109 | 2.580 | 0.013 |
@@ -189,7 +189,7 @@ Table 9- Diseases without a forecast
 
 The forecasting results can be reproduced. Every method that uses randomness (Random Forest, Gradient Boosting and XGBoost) uses a fixed random seed (42), and the weekly figures the models were trained on are saved with this page in [`results/data`](data). The settings and the code version are saved in [`settings.json`](data/settings.json). Because NCDC revises its figures and the database is updated every week, a re-run on the live database can differ, but a re-run on the saved snapshot should give the same numbers.
 
-When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: INTEL(R) XEON(R) PLATINUM 8573C.
+When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: AMD EPYC 9V74 80-Core Processor.
 
 Table 10- Reproducibility check
 
