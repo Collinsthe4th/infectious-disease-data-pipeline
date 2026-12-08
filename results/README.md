@@ -1,6 +1,6 @@
 # Results
 
-> **Real NCDC data, as of 07 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
+> **Real NCDC data, as of 08 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
 
 This page is rebuilt automatically after every database load, so every number below comes from the database at the time of writing. The research questions (RQ1 to RQ4) are the ones in the thesis.
 
@@ -23,12 +23,13 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 20 recorded runs, 16 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 21 recorded runs, 17 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
 | 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
 | 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 | 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
@@ -38,7 +39,6 @@ Table 2- The ten most recent pipeline runs
 | 2026-11-30 16:55 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 278 |
 | 2026-11-29 14:18 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 102 |
 | 2026-11-28 14:14 | daily_check | success | 1 | 1 | 1 | 0 | 0 | 0 | 90 |
-| 2026-11-27 15:07 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 85 |
 
 
 ## 3. Data quality
@@ -195,7 +195,7 @@ Table 10- Reproducibility check
 
 | Disease | Numbers identical | Largest MASE difference | Same ranking of methods | Same test results |
 |---|---|---|---|---|
-| Lassa fever | no | 0.14% | yes | yes |
+| Lassa fever | yes | 0.00% | yes | yes |
 
 
 Upon further testing, I re-ran the comparison on nine machines with six different processor models. On five of them (Intel Xeon Platinum 8370C and 8573C, Intel Xeon 6975P, and AMD EPYC 9V45 and 9V74) every number was identical. On the sixth (AMD EPYC 7763), Random Forest and Gradient Boosting gave slightly different numbers, because tiny rounding differences in the calculations can change where a decision tree splits. This changed MASE by at most 0.25% and did not change the ranking of the methods or the result of any Diebold-Mariano test. This means the conclusions can be reproduced on any machine, and the exact numbers on most processors.

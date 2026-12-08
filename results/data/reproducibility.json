@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-07",
-  "code_version": "9f41b25068db",
+  "code_version": "7b74f78d8118",
   "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
       "reproduced": true,
-      "identical": false,
+      "identical": true,
       "measure": "confirmed",
       "rows_compared": 48,
-      "largest_relative_difference": 0.014727996207238017,
-      "largest_mase_difference": 0.0014472299475891536,
+      "largest_relative_difference": 4.4141304139885136e-15,
+      "largest_mase_difference": 4.3732339205723694e-15,
       "same_ranking": true,
       "same_test_decisions": true,
       "weeks_used": 306
