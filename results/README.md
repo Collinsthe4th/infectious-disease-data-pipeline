@@ -23,22 +23,22 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 29 recorded runs, 24 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 29 recorded runs, 25 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-13 19:37 | manual | running | 0 | 0 | 0 | 0 | 0 | 0 |  |
-| 2026-12-13 19:24 | manual | success | 0 | 140 | 138 | 27 | 2 | 0 | 720.000 |
-| 2026-12-13 19:10 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 183.000 |
-| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174.000 |
-| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
-| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81.000 |
-| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83.000 |
-| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
-| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80.000 |
-| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232.000 |
+| 2026-12-13 19:37 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 142 |
+| 2026-12-13 19:24 | manual | success | 0 | 140 | 138 | 27 | 2 | 0 | 720 |
+| 2026-12-13 19:10 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 183 |
+| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174 |
+| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
+| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
+| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
+| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
+| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
+| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
 
 
 ## 3. Data quality
