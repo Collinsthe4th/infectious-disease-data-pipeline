@@ -23,22 +23,22 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 26 recorded runs, 22 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 27 recorded runs, 22 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174 |
-| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
-| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
-| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
-| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
-| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
-| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
-| 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
-| 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
-| 2026-12-04 06:04 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
+| 2026-12-13 19:10 | manual | running | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174.000 |
+| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
+| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81.000 |
+| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83.000 |
+| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
+| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80.000 |
+| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232.000 |
+| 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
+| 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80.000 |
 
 
 ## 3. Data quality
@@ -187,7 +187,7 @@ Table 9- Diseases without a forecast
 
 The forecasting results can be reproduced. Every method that uses randomness (Random Forest, Gradient Boosting and XGBoost) uses a fixed random seed (42), and the weekly figures the models were trained on are saved with this page in [`results/data`](data). The settings and the code version are saved in [`settings.json`](data/settings.json). Because NCDC revises its figures and the database is updated every week, a re-run on the live database can differ, but a re-run on the saved snapshot should give the same numbers.
 
-When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: AMD EPYC 9V45 96-Core Processor.
+When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: Intel(R) Xeon(R) 6973P-C.
 
 Table 10- Reproducibility check
 
