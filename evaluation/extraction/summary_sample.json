@@ -1,11 +1,11 @@
 {
-  "reports": 29,
-  "fields": 131,
+  "reports": 28,
+  "fields": 126,
   "by_disease": {
-    "LASSA": 5,
     "CHOLERA": 4,
     "CSM": 4,
     "DIPHTHERIA": 4,
+    "LASSA": 4,
     "MEASLES": 4,
     "MPOX": 4,
     "YELLOW_FEVER": 4
