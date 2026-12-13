@@ -8,33 +8,33 @@
   },
   "data_quality": {
     "disease": "ALL",
-    "reports": 544,
-    "passed_all_rules": 424,
+    "reports": 553,
+    "passed_all_rules": 435,
     "warnings_only": 63,
-    "had_figures_held_back": 57,
-    "passed_pct": 77.9
+    "had_figures_held_back": 55,
+    "passed_pct": 78.7
   },
   "revisions": {
-    "all_changes": 29,
-    "own_rereads": 16,
+    "all_changes": 15,
+    "own_rereads": 2,
     "ncdc_revisions": 13,
-    "facts_total": 5794,
+    "facts_total": 5789,
     "ncdc_revised_weeks_and_places": 1,
     "median_rel_pct": 26.26,
     "share_within_1pct": 0.0,
     "national_ncdc_revisions": 13
   },
   "revisions_implied": {
-    "week_pairs": 840,
-    "with_gap_pct": 30.8,
-    "upward_pct_of_gaps": 70.7,
-    "median_abs_gap_pct_of_total": 0.65
+    "week_pairs": 878,
+    "with_gap_pct": 29.2,
+    "upward_pct_of_gaps": 73.8,
+    "median_abs_gap_pct_of_total": 0.61
   },
   "alerts": {
     "seasons": 12,
     "seasons_with_alert_before_or_at_peak": 11,
-    "median_weeks_before_peak": 3.5,
-    "share_of_alerts_in_busy_weeks_pct": 46.3,
-    "share_of_busy_weeks_flagged_pct": 63.8
+    "median_weeks_before_peak": 5.5,
+    "share_of_alerts_in_busy_weeks_pct": 44.3,
+    "share_of_busy_weeks_flagged_pct": 52.0
   }
 }

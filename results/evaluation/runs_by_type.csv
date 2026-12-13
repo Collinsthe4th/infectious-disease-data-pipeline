@@ -1,5 +1,5 @@
 run_type,runs,success,partial,failed,median_min,p90_min,max_min
 backfill,2,1,1,0,47.43,82.47,91.23
 daily_check,15,15,0,0,1.39,1.62,2.9
-manual,5,2,3,0,25.21,164.72,252.57
+manual,9,6,3,0,11.99,76.87,252.57
 scheduled,3,3,0,0,3.86,4.48,4.64

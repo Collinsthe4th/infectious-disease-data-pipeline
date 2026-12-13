@@ -270,7 +270,7 @@ def cmd_sample(out: Path, n: int = 30) -> dict:
     if fixed:  # the same reports as an earlier audit (file name prefixes), to check them again after a fix
         picked = reports[reports["file_name"].str[:8].isin(fixed)]["report_id"].tolist()
     else:
-        rng = random.Random(SEED)
+        rng = random.Random(int(os.environ.get("SAMPLE_SEED", SEED)))  # a new seed draws a fresh sample
         # Stratified: up to 4 reports per disease, then fill the rest at random (most reports are Lassa fever).
         picked = []
         for _, g in reports.groupby("disease_code"):

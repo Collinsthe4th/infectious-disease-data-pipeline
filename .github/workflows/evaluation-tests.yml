@@ -15,6 +15,9 @@ on:
       sample_size:
         description: "Reports in the extraction audit sample"
         default: "30"
+      sample_seed:
+        description: "Random seed for a fresh audit sample (42 = the original sample)"
+        default: "42"
       sample_files:
         description: "Optional: re-check these reports (file name prefixes, comma-separated) instead of a new sample"
         default: ""
@@ -42,6 +45,7 @@ jobs:
         if: env.WHAT == 'all' || contains(env.WHAT, 'sample')
         env:
           SAMPLE_FILES: ${{ github.event.inputs.sample_files }}
+          SAMPLE_SEED: ${{ github.event.inputs.sample_seed || '42' }}
         run: python scripts/evaluation_tests.py sample evaluation/extraction ${{ github.event.inputs.sample_size || '30' }}
       - name: Live dashboard
         if: env.WHAT == 'all' || contains(env.WHAT, 'dashboard')

@@ -1,7 +1,7 @@
 {
-  "cold_start_s": 7.2,
-  "warm_median_s": 0.93,
-  "warm_p90_s": 1.29,
+  "cold_start_s": 7.8,
+  "warm_median_s": 0.98,
+  "warm_p90_s": 1.13,
   "warm_under_3s_pct": 100.0,
   "values_checked": 4,
   "values_matching": 4,
