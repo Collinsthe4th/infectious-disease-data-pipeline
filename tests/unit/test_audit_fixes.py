@@ -43,7 +43,7 @@ def test_since_january_without_spaces():
 def test_reporting_week_deaths():
     text = ("Inthereportingweek,eightstatesreported650suspectedcases-Bauchi(280).Ofthis,there wasnoconfirmedcase "
             "Therewere7deathsfromJigawa(4)andZamfara(3)stateswithCFR1.1% Epi-Summary AsatJuly25,2021")
-    assert read_reporting_week_deaths(text) == {"deaths": 7}
+    assert read_reporting_week_deaths(text) == {"suspected": 650, "deaths": 7}
 
 
 def test_summary_cards_with_misspelt_heading():
@@ -55,3 +55,9 @@ def test_summary_cards_with_misspelt_heading():
             "CASES CASES 21 7 CONFIRMED STATE WITH CASES CONFIRMED CASES 0 0 DEATHS IN STATES WITH CONFIRMED")
     assert read_summary_cards(sept, 2023) == {"cum_confirmed": 21, "cum_deaths": 0}
     assert read_summary_cards(sept, 2024) == {}
+
+
+def test_reporting_week_deaths_in_one_sentence():
+    text = ("Inthereportingweek,sixstatesreported1,786suspectedcases-Bauchi(1,239),Kano,(362),3RDTconfirmedfrom "
+            "Niger Stateand16deathswithCFR0.86% Onenewstate")
+    assert read_reporting_week_deaths(text) == {"suspected": 1786, "deaths": 16}

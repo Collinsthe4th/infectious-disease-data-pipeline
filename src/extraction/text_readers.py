@@ -110,7 +110,7 @@ def read_since_january(text: str, epi_year: int) -> dict:
     return {}
 
 
-def read_reporting_week_deaths(text: str) -> dict:
+def read_reporting_week_deaths(text: str) -> dict:  # also reads the week's suspected cases
     """Cholera 2021: 'In the reporting week, ... reported 650 suspected cases ... There were 7 deaths from ...'.
     Only the highlights between 'reporting week' and the year-to-date summary are read."""
     t = _squash(text)
@@ -119,12 +119,17 @@ def read_reporting_week_deaths(text: str) -> dict:
         return {}
     end = re.search(r"epi[\s\-]*summary|since\s*the\s*beginning", t[start.end():], re.I)
     block = t[start.end(): start.end() + (end.start() if end else 1500)]
-    m = re.search(rf"there\s*w(?:ere|as)\s*{NUM}\s*deaths?", block, re.I)
+    out: dict = {}
+    m = re.search(rf"reported\s*{NUM}\s*suspected\s*cases", block, re.I)
     if m:
-        return {"deaths": _n(m.group(1))}
-    if re.search(r"there\s*w(?:ere|as)\s*no\s*deaths?", block, re.I):
-        return {"deaths": 0}
-    return {}
+        out["suspected"] = _n(m.group(1))
+    m = (re.search(rf"there\s*w(?:ere|as)\s*{NUM}\s*deaths?", block, re.I)
+         or re.search(rf"and\s*{NUM}\s*deaths?\s*with\s*cfr", block, re.I))
+    if m:
+        out["deaths"] = _n(m.group(1))
+    elif re.search(r"there\s*w(?:ere|as)\s*no\s*deaths?", block, re.I):
+        out["deaths"] = 0
+    return out
 
 
 def read_summary_cards(text: str, epi_year: int) -> dict:

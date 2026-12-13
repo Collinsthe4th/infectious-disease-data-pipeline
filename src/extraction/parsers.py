@@ -102,7 +102,9 @@ def _summary_from_tables(content: PdfContent, epi_year: int, dash_is_zero: bool,
             if not label and _is_numeric_row(row):
                 unlabeled.append(row)
                 continue
-            if CUMULATIVE_RE.search(label):
+            if monthly and re.fullmatch(rf"jan(?:uary)?\.?\s*{epi_year}", label.strip(), re.I):
+                cumulative = cumulative or row  # in January the month so far is the year so far
+            elif CUMULATIVE_RE.search(label):
                 if cumulative_is_calendar(label, epi_year):
                     cumulative = cumulative or row
                 else:
@@ -158,7 +160,7 @@ def _period_from_context(page_text: str, row: list[str], epi_year: int) -> str |
     return None
 
 
-VALUE_CELL_RE = re.compile(r"[\d,\s]*\d(?:\.\d+)?\s*%?|-")
+VALUE_CELL_RE = re.compile(r"\d[\d,]*(?:\.\d+)?%?|-")
 
 
 def _realign(fields, row):
@@ -169,6 +171,10 @@ def _realign(fields, row):
     stray = any(cell and VALUE_CELL_RE.fullmatch(cell.strip()) and (i >= len(fields) or fields[i] is None)
                 for i, cell in enumerate(row))
     if not stray:
+        return fields, row
+    # give up on rows with any other cell holding digits (e.g. '(Epiweek40 1479' or '235 118'): they are not clean
+    if any(cell and re.search(r"\d", cell) and not VALUE_CELL_RE.fullmatch(cell.strip())
+           and not re.match(r"\s*(?:state|lga)", cell, re.I) for cell in row[2:]):
         return fields, row
     cells = [c.strip() for c in row if c and VALUE_CELL_RE.fullmatch(c.strip())]
     if len(cells) != len(named) or ("cfr" in named and not re.search(r"%|\.", cells[named.index("cfr")])):
@@ -246,6 +252,7 @@ def _summary_from_year_week_rows(content: PdfContent, epi_year: int, epi_week: i
         if len([f for f in order if f in COUNT_FIELDS]) < 2:
             continue
         weekly = cumulative = None
+        paren_layout = False
         for i, ln in enumerate(lines):
             m = YEAR_WEEK_ROW_RE.match(ln) or re.match(r"^\s*(20\d\d)\s+week\s*(\d{1,2})()\s*$", ln, re.I)
             if not m or int(m.group(1)) != epi_year or int(m.group(2)) != epi_week:
@@ -255,10 +262,15 @@ def _summary_from_year_week_rows(content: PdfContent, epi_year: int, epi_week: i
             if not numbers and i + 1 < len(lines):  # the numbers can sit on the next line
                 numbers, span = NUMBER_TOKEN_RE.findall(lines[i + 1]), 3
             context = " ".join(lines[i:i + span]).lower()
+            if re.search(r"\d\s*\(\s*\d[\d,]*\s*\)", m.group(3) or lines[i + 1]):
+                # 2024 layout: one cell holds 'confirmed(suspected)', e.g. '6(54)', then deaths and CFR
+                paren_layout = True
             if "cumulative" in context:
                 cumulative = cumulative or numbers
             elif "current" in context:
                 weekly = weekly or numbers
+        if paren_layout:
+            order = ["confirmed", "suspected", "deaths", "cfr"]
         values, errors = _read_summary_rows(order, weekly, cumulative, dash_is_zero)
         if any(k in values for k in (*COUNT_FIELDS, *CUM_FIELD.values())):
             return ParsedBlock(rows=[values], errors=errors, page=page_no, method="year_week_rows")
