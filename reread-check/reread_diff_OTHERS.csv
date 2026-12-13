@@ -21,10 +21,7 @@ CHOLERA,3ab6663b,An update of Cholera outbreak in Nigeria for Week 29,parsed,NCD
 CHOLERA,3ab6663b,An update of Cholera outbreak in Nigeria for Week 29,parsed,NCDC-SITREP-CHOLERA-2021-W29-3ab6663b,2021-W29,NCDC-SITREP-CHOLERA-2021-W29-3ab6663b,2021-W29,field_added,cum_suspected,,27186.0,
 CHOLERA,3ab6663b,An update of Cholera outbreak in Nigeria for Week 29,parsed,NCDC-SITREP-CHOLERA-2021-W29-3ab6663b,2021-W29,NCDC-SITREP-CHOLERA-2021-W29-3ab6663b,2021-W29,field_added,cum_deaths,,653.0,
 CHOLERA,58f2e37b,An update of Cholera outbreak in Nigeria for Week 28,parse_failed,,,,,check_failed,,,,PdfminerException: Unexpected EOF
-CHOLERA,4787c3ef,An update of Cholera outbreak in Nigeria for Week 27,parsed,NCDC-SITREP-CHOLERA-2021-W27-4787c3ef,2021-W27,NCDC-SITREP-CHOLERA-2021-W27-4787c3ef,2021-W27,field_removed,suspected,1885.0,,
 CHOLERA,112eaa1b,An update of Cholera outbreak in Nigeria for Week 26,parse_failed,,,,,check_failed,,,,PdfminerException: Unexpected EOF
-CHOLERA,5bb8418c,An update of Cholera outbreak in Nigeria for Week 25,parsed,NCDC-SITREP-CHOLERA-2021-W25-5bb8418c,2021-W25,NCDC-SITREP-CHOLERA-2021-W25-5bb8418c,2021-W25,field_removed,suspected,1786.0,,
-CHOLERA,5bb8418c,An update of Cholera outbreak in Nigeria for Week 25,parsed,NCDC-SITREP-CHOLERA-2021-W25-5bb8418c,2021-W25,NCDC-SITREP-CHOLERA-2021-W25-5bb8418c,2021-W25,field_removed,deaths,16.0,,
 CHOLERA,400cc7a2,An update of Cholera outbreak in Nigeria for Week 24,manual_queue,,,NCDC-SITREP-CHOLERA-2021-W24-400cc7a2,2021-W24,now_reads,,,,"cum_suspected=10833, cum_deaths=289"
 MEASLES,6c54b763,An update of Measles outbreak in Nigeria for Week 27,parsed,NCDC-SITREP-MEASLES-2026-W27-6c54b763,2026-W27,NCDC-SITREP-MEASLES-2026-W27-6c54b763,2026-W27,field_added,cum_deaths,,109.0,
 MEASLES,8e45cba3,An update of Measles outbreak in Nigeria for Week 23,parsed,NCDC-SITREP-MEASLES-2026-W22-8e45cba3,2026-W22,NCDC-SITREP-MEASLES-2026-W22-8e45cba3,2026-W22,field_added,cum_suspected,,7097.0,
@@ -32,7 +29,7 @@ MEASLES,8e45cba3,An update of Measles outbreak in Nigeria for Week 23,parsed,NCD
 MEASLES,10b7fd1c,An update of Measles outbreak in Nigeria for Week 18,parsed,NCDC-SITREP-MEASLES-2026-W18-10b7fd1c,2026-W18,NCDC-SITREP-MEASLES-2026-W18-10b7fd1c,2026-W18,field_added,cum_deaths,,103.0,
 MEASLES,b4867792,An update of Measles outbreak in Nigeria for Week 14,parsed,NCDC-SITREP-MEASLES-2026-W14-b4867792,2026-W14,NCDC-SITREP-MEASLES-2026-W14-b4867792,2026-W14,field_added,cum_deaths,,2.0,
 MEASLES,283299ed,An update of Measles outbreak in Nigeria for Week 9,parsed,NCDC-SITREP-MEASLES-2026-W09-283299ed,2026-W09,NCDC-SITREP-MEASLES-2026-W09-283299ed,2026-W09,field_added,cum_deaths,,0.0,
-MEASLES,03189308,An update of Measles outbreak in Nigeria for Week 5,parsed,NCDC-SITREP-MEASLES-2026-W05-03189308,2026-W05,NCDC-SITREP-MEASLES-2026-W05-03189308,2026-W05,field_removed,cum_suspected,449.0,,
+MEASLES,03189308,An update of Measles outbreak in Nigeria for Week 5,parsed,NCDC-SITREP-MEASLES-2026-W05-03189308,2026-W05,NCDC-SITREP-MEASLES-2026-W05-03189308,2026-W05,field_added,cum_deaths,,0.0,
 MEASLES,2d8ddda4,An update of Measles outbreak in Nigeria for Week 53,parsed,NCDC-SITREP-MEASLES-2026-W01-2d8ddda4,2026-W01,,,now_fails,,,,"no layout template matched (tried: ncdc_sitrep_generic_v1, ncdc_sitrep_fallback_v1)"
 MEASLES,cd9e0882,An update of Measles outbreak in Nigeria for Week 49,parsed,NCDC-SITREP-MEASLES-2025-W48-cd9e0882,2025-W48,NCDC-SITREP-MEASLES-2025-W48-cd9e0882,2025-W48,field_added,cum_deaths,,153.0,
 MEASLES,04d72d55,An update of Measles outbreak in Nigeria for Week 44,parsed,NCDC-SITREP-MEASLES-2025-W44-04d72d55,2025-W44,NCDC-SITREP-MEASLES-2025-W44-04d72d55,2025-W44,field_added,cum_deaths,,153.0,
@@ -79,21 +76,17 @@ YELLOW_FEVER,3890b3e7,An update of Yellow fever outbreak in Nigeria for Week 4,p
 MPOX,60305e41,An update of Mpox outbreak in Nigeria for Week 41,parsed,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,field_added,suspected,,42.0,
 MPOX,60305e41,An update of Mpox outbreak in Nigeria for Week 41,parsed,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,field_added,confirmed,,8.0,
 MPOX,60305e41,An update of Mpox outbreak in Nigeria for Week 41,parsed,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,NCDC-SITREP-MPOX-2024-W41-60305e41,2024-W41,field_added,deaths,,0.0,
-MPOX,58ed92ab,An update of Mpox outbreak in Nigeria for Week 40,manual_queue,,,NCDC-SITREP-MPOX-2024-W40-58ed92ab,2024-W40,now_reads,,,,"suspected=6, confirmed=47, deaths=0"
-MPOX,0ac84ede,An update of Mpox outbreak in Nigeria for Week 39,parsed,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,field_added,suspected,,6.0,
-MPOX,0ac84ede,An update of Mpox outbreak in Nigeria for Week 39,parsed,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,value_changed,confirmed,6.0,54.0,
-MPOX,030b659a,An update of Mpox outbreak in Nigeria for Week 38,parsed,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,field_added,suspected,,3.0,
-MPOX,030b659a,An update of Mpox outbreak in Nigeria for Week 38,parsed,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,value_changed,confirmed,5.0,72.0,
-MPOX,08d5aff9,An update of Mpox outbreak in Nigeria for Week 37,parsed,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,field_added,suspected,,6.0,
-MPOX,08d5aff9,An update of Mpox outbreak in Nigeria for Week 37,parsed,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,value_changed,confirmed,6.0,63.0,
-MPOX,8dfee67c,An update of Mpox outbreak in Nigeria for Week 36,parsed,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,field_added,suspected,,9.0,
-MPOX,8dfee67c,An update of Mpox outbreak in Nigeria for Week 36,parsed,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,value_changed,confirmed,12.0,72.0,
-MPOX,aae3974a,An update of Mpox outbreak in Nigeria for Week 35,parsed,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,field_added,suspected,,5.0,
-MPOX,aae3974a,An update of Mpox outbreak in Nigeria for Week 35,parsed,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,value_changed,confirmed,7.0,53.0,
-MPOX,6a3dea55,An update of Mpox outbreak in Nigeria for Week 34,parsed,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,field_added,suspected,,8.0,
-MPOX,6a3dea55,An update of Mpox outbreak in Nigeria for Week 34,parsed,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,value_changed,confirmed,8.0,57.0,
-MPOX,8b5e6c74,An update of Mpox outbreak in Nigeria for Week 33,parsed,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,field_added,suspected,,1.0,
-MPOX,8b5e6c74,An update of Mpox outbreak in Nigeria for Week 33,parsed,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,value_changed,confirmed,1.0,15.0,
+MPOX,58ed92ab,An update of Mpox outbreak in Nigeria for Week 40,manual_queue,,,NCDC-SITREP-MPOX-2024-W40-58ed92ab,2024-W40,now_reads,,,,"suspected=47, confirmed=6, deaths=0"
+MPOX,0ac84ede,An update of Mpox outbreak in Nigeria for Week 39,parsed,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,NCDC-SITREP-MPOX-2024-W39-0ac84ede,2024-W39,field_added,suspected,,54.0,
+MPOX,030b659a,An update of Mpox outbreak in Nigeria for Week 38,parsed,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,field_added,suspected,,72.0,
+MPOX,030b659a,An update of Mpox outbreak in Nigeria for Week 38,parsed,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,NCDC-SITREP-MPOX-2024-W38-030b659a,2024-W38,value_changed,confirmed,5.0,3.0,
+MPOX,08d5aff9,An update of Mpox outbreak in Nigeria for Week 37,parsed,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,NCDC-SITREP-MPOX-2024-W37-08d5aff9,2024-W37,field_added,suspected,,63.0,
+MPOX,8dfee67c,An update of Mpox outbreak in Nigeria for Week 36,parsed,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,field_added,suspected,,72.0,
+MPOX,8dfee67c,An update of Mpox outbreak in Nigeria for Week 36,parsed,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,NCDC-SITREP-MPOX-2024-W36-8dfee67c,2024-W36,value_changed,confirmed,12.0,9.0,
+MPOX,aae3974a,An update of Mpox outbreak in Nigeria for Week 35,parsed,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,field_added,suspected,,53.0,
+MPOX,aae3974a,An update of Mpox outbreak in Nigeria for Week 35,parsed,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,NCDC-SITREP-MPOX-2024-W35-aae3974a,2024-W35,value_changed,confirmed,7.0,5.0,
+MPOX,6a3dea55,An update of Mpox outbreak in Nigeria for Week 34,parsed,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,NCDC-SITREP-MPOX-2024-W34-6a3dea55,2024-W34,field_added,suspected,,57.0,
+MPOX,8b5e6c74,An update of Mpox outbreak in Nigeria for Week 33,parsed,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,NCDC-SITREP-MPOX-2024-W33-8b5e6c74,2024-W33,field_added,suspected,,15.0,
 MPOX,ef4cf488,An update of Mpox outbreak in Nigeria for Week 30,parse_failed,,,,,check_failed,,,,PdfminerException: Unexpected EOF
 MPOX,1dee1b73,An update of Mpox outbreak in Nigeria for Week 20,parsed,NCDC-SITREP-MPOX-2023-W29-1dee1b73,2023-W29,NCDC-SITREP-MPOX-2023-W20-1dee1b73,2023-W20,week_changed,,,,
 MPOX,1dee1b73,An update of Mpox outbreak in Nigeria for Week 20,parsed,NCDC-SITREP-MPOX-2023-W29-1dee1b73,2023-W29,NCDC-SITREP-MPOX-2023-W20-1dee1b73,2023-W20,field_added,suspected,,15.0,
