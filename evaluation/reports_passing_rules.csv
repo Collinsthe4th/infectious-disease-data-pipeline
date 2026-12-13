@@ -1,9 +1,9 @@
 disease,reports,passed_all_rules,warnings_only,had_figures_held_back,passed_pct
-CHOLERA,80,54,26,0,67.5
+CHOLERA,80,53,27,0,66.2
 CSM,11,9,0,2,81.8
 DIPHTHERIA,14,13,1,0,92.9
 LASSA,274,188,33,53,68.6
 MEASLES,17,15,2,0,88.2
 MPOX,115,115,0,0,100.0
 YELLOW_FEVER,42,42,0,0,100.0
-ALL,553,436,62,55,78.8
+ALL,553,435,63,55,78.7

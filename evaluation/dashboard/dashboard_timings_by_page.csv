@@ -1,7 +1,7 @@
 page,median,max
-alerts,0.85,0.86
-by_state,0.49,2.61
-forecasts,0.89,1.03
-overview,0.37,2.22
-pipeline_health,1.0,4.4
-trends,0.86,1.72
+alerts,1.02,1.16
+by_state,0.93,1.02
+forecasts,1.05,1.13
+overview,0.98,1.26
+pipeline_health,0.93,1.03
+trends,1.0,1.31

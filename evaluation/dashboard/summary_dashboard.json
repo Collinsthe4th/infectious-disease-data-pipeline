@@ -1,8 +1,8 @@
 {
-  "cold_start_s": 6.9,
-  "warm_median_s": 0.85,
-  "warm_p90_s": 1.83,
-  "warm_under_3s_pct": 96.7,
+  "cold_start_s": 7.8,
+  "warm_median_s": 0.98,
+  "warm_p90_s": 1.13,
+  "warm_under_3s_pct": 100.0,
   "values_checked": 4,
   "values_matching": 4,
   "week": "46/2026"

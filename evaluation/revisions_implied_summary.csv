@@ -1,6 +1,6 @@
 disease,measure,week_pairs,with_gap,upward,downward,median_abs_gap,median_abs_gap_pct,max_abs_gap,with_gap_pct
-CHOLERA,deaths,36,31,17,14,20.0,9.35,332,86.1
-CHOLERA,suspected,36,34,33,1,730.5,7.04,6678,94.4
+CHOLERA,deaths,35,30,17,13,20.0,8.135,332,85.7
+CHOLERA,suspected,35,33,32,1,779.0,6.08,6678,94.3
 DIPHTHERIA,confirmed,3,1,1,0,935.0,6.68,935,33.3
 DIPHTHERIA,deaths,3,1,1,0,4.0,0.46,4,33.3
 DIPHTHERIA,suspected,3,1,1,0,996.0,5.33,996,33.3
