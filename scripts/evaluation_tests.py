@@ -264,14 +264,20 @@ def cmd_sample(out: Path, n: int = 30) -> dict:
                       JOIN curated.dim_location l ON l.location_id = f.location_id AND l.admin_level = 0
                      WHERE NOT r.is_synthetic AND doc.source_url IS NOT NULL
                      ORDER BY r.report_id""")
-    rng = random.Random(SEED)
-    # Stratified: up to 4 reports per disease, then fill the rest at random (most reports are Lassa fever).
-    picked: list[int] = []
-    for _, g in reports.groupby("disease_code"):
-        ids = g["report_id"].tolist()
-        picked += rng.sample(ids, min(4, len(ids)))
-    rest = [i for i in reports["report_id"] if i not in picked]
-    picked += rng.sample(rest, max(0, min(n - len(picked), len(rest))))
+    import os
+
+    fixed = [x.strip() for x in os.environ.get("SAMPLE_FILES", "").split(",") if x.strip()]
+    if fixed:  # the same reports as an earlier audit (file name prefixes), to check them again after a fix
+        picked = reports[reports["file_name"].str[:8].isin(fixed)]["report_id"].tolist()
+    else:
+        rng = random.Random(SEED)
+        # Stratified: up to 4 reports per disease, then fill the rest at random (most reports are Lassa fever).
+        picked = []
+        for _, g in reports.groupby("disease_code"):
+            ids = g["report_id"].tolist()
+            picked += rng.sample(ids, min(4, len(ids)))
+        rest = [i for i in reports["report_id"] if i not in picked]
+        picked += rng.sample(rest, max(0, min(n - len(picked), len(rest))))
     sample = reports[reports["report_id"].isin(picked)].sort_values(["disease_code", "epi_year", "epi_week"])
 
     img_dir = out / "pages"
