@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-13",
-  "code_version": "a6315b7a2d03",
-  "processor": "AMD EPYC 7763 64-Core Processor",
+  "code_version": "f28eedd16f03",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
       "reproduced": true,
