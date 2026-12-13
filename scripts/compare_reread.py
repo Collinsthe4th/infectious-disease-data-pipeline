@@ -88,6 +88,13 @@ def main(out: Path, group: str) -> None:
         for f in FIELDS:
             a, b = old[f], new.get(f)
             a = None if pd.isna(a) else float(a)
+            if isinstance(b, str) and b.strip():
+                try:
+                    b = float(b.replace(",", ""))
+                except ValueError:  # left raw for rule 2, which holds it back for review
+                    if a is not None:
+                        rows.append({**base, "kind": "would_be_held_back", "field": f, "before": a, "after": b[:60]})
+                    continue
             b = None if b is None or (isinstance(b, float) and pd.isna(b)) or b == "" else float(b)
             if a == b:
                 continue
