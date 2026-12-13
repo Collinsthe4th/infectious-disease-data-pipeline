@@ -61,3 +61,10 @@ def test_reporting_week_deaths_in_one_sentence():
     text = ("Inthereportingweek,sixstatesreported1,786suspectedcases-Bauchi(1,239),Kano,(362),3RDTconfirmedfrom "
             "Niger Stateand16deathswithCFR0.86% Onenewstate")
     assert read_reporting_week_deaths(text) == {"suspected": 1786, "deaths": 16}
+
+
+def test_cumulative_from_mid_year_is_not_year_to_date():
+    from src.extraction.parsers import cumulative_is_calendar
+    assert not cumulative_is_calendar("Cumulative (Epi week 40 - 43 in 2023)", 2023)
+    assert cumulative_is_calendar("Cumulative (Epi week 1 - 43 in 2023)", 2023)
+    assert cumulative_is_calendar("2022 Cumulative (Week 7)", 2022)

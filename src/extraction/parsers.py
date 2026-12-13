@@ -40,6 +40,9 @@ def cumulative_is_calendar(label: str, epi_year: int) -> bool:
     """
     if SEASON_RE.search(label):
         return False
+    span = re.search(r"wee?k\s*0?(\d{1,2})\s*(?:[-–—]|to)\s*\d{1,2}", label, re.I)
+    if span and int(span.group(1)) > 1:  # 'Epi week 40 - 43 in 2023' counts from week 40, not from January
+        return False
     years = {int(y) for y in YEAR_RE.findall(label)}
     return not years or years == {epi_year}
 
