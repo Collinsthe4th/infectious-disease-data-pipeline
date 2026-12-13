@@ -23,22 +23,22 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 27 recorded runs, 22 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 27 recorded runs, 23 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-13 19:10 | manual | running | 0 | 0 | 0 | 0 | 0 | 0 |  |
-| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174.000 |
-| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
-| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81.000 |
-| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83.000 |
-| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
-| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80.000 |
-| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232.000 |
-| 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82.000 |
-| 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80.000 |
+| 2026-12-13 19:10 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 183 |
+| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174 |
+| 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
+| 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
+| 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
+| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
+| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
+| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
+| 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
+| 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
 
 
 ## 3. Data quality
@@ -143,7 +143,7 @@ Table 7- Lassa fever: MASE by method and weeks ahead
 | SVR | 0.590 | 0.681 | 0.714 | 0.784 |
 | Negative binomial | 0.606 | 0.723 | 0.764 | 0.810 |
 | SARIMA | 0.635 | 0.746 | 0.839 | 0.897 |
-| Random Forest | 0.647 | 0.705 | 0.715 | 0.680 |
+| Random Forest | 0.647 | 0.705 | 0.716 | 0.680 |
 | Gradient Boosting | 0.659 | 0.683 | 0.752 | 0.800 |
 | XGBoost | 0.681 | 0.693 | 0.744 | 0.810 |
 | Seasonal naive | 1.109 | 1.117 | 1.138 | 1.142 |
@@ -157,7 +157,7 @@ Table 8- Lassa fever: one-week-ahead accuracy and Diebold-Mariano test against S
 |---|---|---|---|---|---|
 | SVR | 7.106 | 9.253 | 0.590 | -1.338 | 0.186 |
 | Negative binomial | 7.289 | 9.640 | 0.606 | -1.086 | 0.282 |
-| Random Forest | 7.789 | 9.593 | 0.647 | -0.762 | 0.450 |
+| Random Forest | 7.789 | 9.595 | 0.647 | -0.761 | 0.450 |
 | Gradient Boosting | 7.933 | 9.923 | 0.659 | -0.585 | 0.561 |
 | XGBoost | 8.194 | 10.211 | 0.681 | -0.397 | 0.693 |
 | Seasonal naive | 13.345 | 18.282 | 1.109 | 2.582 | 0.013 |
@@ -187,7 +187,7 @@ Table 9- Diseases without a forecast
 
 The forecasting results can be reproduced. Every method that uses randomness (Random Forest, Gradient Boosting and XGBoost) uses a fixed random seed (42), and the weekly figures the models were trained on are saved with this page in [`results/data`](data). The settings and the code version are saved in [`settings.json`](data/settings.json). Because NCDC revises its figures and the database is updated every week, a re-run on the live database can differ, but a re-run on the saved snapshot should give the same numbers.
 
-When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: Intel(R) Xeon(R) 6973P-C.
+When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: AMD EPYC 7763 64-Core Processor.
 
 Table 10- Reproducibility check
 
