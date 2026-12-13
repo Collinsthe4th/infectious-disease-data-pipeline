@@ -1,34 +1,35 @@
 # Results
 
-> **Real NCDC data, as of 12 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
+> **Real NCDC data, as of 13 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
 
 This page is rebuilt automatically after every database load, so every number below comes from the database at the time of writing. The research questions (RQ1 to RQ4) are the ones in the thesis.
 
 ## 1. Data collected
 
-The pipeline downloaded 916 NCDC report files. It read 523 of them automatically, set aside 248 (mostly reports from before the 2021 to 2026 study period) and sent 131 to the manual queue because their layout could not be read with confidence. Table 1 shows what was stored for each disease. Lassa fever had the most complete record, with 239 weeks. This is because NCDC publishes a Lassa fever report almost every week, while the other diseases are reported in short runs during outbreaks or once a month.
+The pipeline downloaded 916 NCDC report files. It read 522 of them automatically, set aside 248 (mostly reports from before the 2021 to 2026 study period) and sent 132 to the manual queue because their layout could not be read with confidence. Table 1 shows what was stored for each disease. Lassa fever had the most complete record, with 240 weeks. This is because NCDC publishes a Lassa fever report almost every week, while the other diseases are reported in short runs during outbreaks or once a month.
 
 Table 1- National figures stored for each disease
 
 | Disease | First week | Last week | Weeks | Weekly figures |
 |---|---|---|---|---|
-| Cerebrospinal meningitis | 29 May 2023 | 31 Mar 2025 | 8 | yes |
-| Cholera | 29 Mar 2021 | 24 Feb 2025 | 77 | yes |
+| Cerebrospinal meningitis | 26 Jun 2023 | 31 Mar 2025 | 7 | yes |
+| Cholera | 29 Mar 2021 | 24 Feb 2025 | 75 | yes |
 | Diphtheria | 27 Nov 2023 | 12 Jan 2026 | 14 | yes |
-| Lassa fever | 04 Jan 2021 | 09 Nov 2026 | 239 | yes |
-| Measles | 30 Jun 2025 | 26 Oct 2026 | 17 | yes |
-| Mpox | 24 Jan 2022 | 28 Oct 2024 | 105 | yes |
-| Yellow fever | 25 Jan 2021 | 26 May 2025 | 40 | yes |
+| Lassa fever | 04 Jan 2021 | 09 Nov 2026 | 240 | yes |
+| Measles | 30 Jun 2025 | 26 Oct 2026 | 16 | year-to-date totals only |
+| Mpox | 23 May 2022 | 28 Oct 2024 | 104 | yes |
+| Yellow fever | 29 Mar 2021 | 26 May 2025 | 41 | year-to-date totals only |
 
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 25 recorded runs, 21 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 26 recorded runs, 22 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-13 18:47 | manual | success | 0 | 755 | 605 | 18 | 150 | 0 | 1174 |
 | 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 | 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
 | 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
@@ -38,21 +39,20 @@ Table 2- The ten most recent pipeline runs
 | 2026-12-06 14:26 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 | 2026-12-05 14:24 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
 | 2026-12-04 06:04 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
-| 2026-12-03 05:03 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 84 |
 
 
 ## 3. Data quality
 
-432 items are waiting for review in quarantine (a holding area for anything that fails a check, so it never reaches the dashboard). 134 of them are whole reports that could not be read with confidence, and 298 are single figures that broke a validation rule. Table 3 shows which rule stopped them. When a report is read again, its earlier entries are closed and only the new result is kept, so each item is counted once (607 earlier entries have been closed this way or because the report was later read successfully). Figures that passed but looked unusual were loaded with a warning flag instead (Table 4).
+431 items are waiting for review in quarantine (a holding area for anything that fails a check, so it never reaches the dashboard). 135 of them are whole reports that could not be read with confidence, and 296 are single figures that broke a validation rule. Table 3 shows which rule stopped them. When a report is read again, its earlier entries are closed and only the new result is kept, so each item is counted once (763 earlier entries have been closed this way or because the report was later read successfully). Figures that passed but looked unusual were loaded with a warning flag instead (Table 4).
 
 Table 3- Rows held back, by rule
 
 | Rule | Rows held back | Example reason |
 |---|---|---|
 | R09_LOCATION | 256 | location 'Abia ▼ 4 1' not in the HDX reference list |
-| parse | 134 | parse failure: could not read the epidemiological week/year from the title page ('Nigeria Centre for Disease Control') |
+| parse | 135 | parse failure: could not read the epidemiological week/year from the title page ('Nigeria Centre for Disease Control') |
 | R04_DEATHS_LE_CASES | 30 | cum_deaths (2) > cum_confirmed (1) |
-| R02_NON_NEGATIVE | 10 | cum_confirmed is not a whole number: '5990 867 37' |
+| R02_NON_NEGATIVE | 8 | cum_confirmed is not a whole number: '5990 867 37' |
 | R03_CONFIRMED_LE_SUSP | 1 | confirmed (10) > suspected (5) |
 | R08_EPI_WEEK | 1 | printed dates 2020-12-27–2021-01-02 do not match ISO 2021-W52 (2021-12-27–2022-01-02) |
 
@@ -61,23 +61,21 @@ Table 4- Warnings on loaded rows
 
 | Warning | Rows |
 |---|---|
-| R12_COMPLETENESS | 6774 |
-| R07_STATE_SUM | 154 |
-| R06_CUM_DECREASE | 130 |
+| R12_COMPLETENESS | 6772 |
+| R07_STATE_SUM | 146 |
+| R06_CUM_DECREASE | 102 |
 | R05_CFR_MISMATCH | 50 |
 
 
 ## 4. Revisions (RQ2)
 
-Later reports changed 29 figures that had already been stored. The median revision lag (the number of weeks between the first report and the correction) was 0 weeks, which means most corrections came in a second report for the same week. Every change is kept in the revision history table with the old value, the new value and both source reports.
+Later reports changed 15 figures that had already been stored. The median revision lag (the number of weeks between the first report and the correction) was 0 weeks, which means most corrections came in a second report for the same week. Every change is kept in the revision history table with the old value, the new value and both source reports.
 
 Table 5- Revisions by disease
 
 | Disease | Revisions | Median lag (weeks) |
 |---|---|---|
-| Cholera | 2 | 0.0 |
-| Lassa fever | 22 | 0.0 |
-| Mpox | 5 | 0.0 |
+| Lassa fever | 15 | 0.0 |
 
 
 ## 5. Trends (RQ3)
@@ -96,7 +94,7 @@ Fig. 2- Lassa fever trend and seasonal pattern (STL). Source: Collins C. Akagha 
 
 ## 6. Outbreak alerts (RQ3)
 
-I ran the EARS C1, C2 and C3 checks (simple statistical tests from the US CDC's Early Aberration Reporting System that compare a week with the weeks before it) on every national series, and a SARIMA residual check on every series with more than two years of weekly data. Together they flagged 206 weeks out of 1,570 checks (Fig. 3).
+I ran the EARS C1, C2 and C3 checks (simple statistical tests from the US CDC's Early Aberration Reporting System that compare a week with the weeks before it) on every national series, and a SARIMA residual check on every series with more than two years of weekly data. Together they flagged 202 weeks out of 1,584 checks (Fig. 3).
 
 ![Alerts](figures/03_alerts_by_disease.png)
 
@@ -109,21 +107,21 @@ Table 6- Alert checks by disease and method
 | Cerebrospinal meningitis | EARS C1 | 1 | 7 |
 | Cerebrospinal meningitis | EARS C2 | 2 | 7 |
 | Cerebrospinal meningitis | EARS C3 | 2 | 7 |
-| Cholera | EARS C1 | 12 | 71 |
-| Cholera | EARS C2 | 14 | 71 |
+| Cholera | EARS C1 | 15 | 71 |
+| Cholera | EARS C2 | 17 | 71 |
 | Cholera | EARS C3 | 24 | 71 |
 | Cholera | SARIMA residual | 0 | 44 |
 | Diphtheria | EARS C1 | 3 | 12 |
 | Diphtheria | EARS C2 | 5 | 12 |
 | Diphtheria | EARS C3 | 8 | 12 |
-| Lassa fever | EARS C1 | 14 | 233 |
-| Lassa fever | EARS C2 | 29 | 231 |
-| Lassa fever | EARS C3 | 45 | 229 |
+| Lassa fever | EARS C1 | 14 | 234 |
+| Lassa fever | EARS C2 | 28 | 232 |
+| Lassa fever | EARS C3 | 44 | 230 |
 | Lassa fever | SARIMA residual | 14 | 195 |
-| Mpox | EARS C1 | 5 | 94 |
-| Mpox | EARS C2 | 10 | 94 |
-| Mpox | EARS C3 | 18 | 94 |
-| Mpox | SARIMA residual | 0 | 86 |
+| Mpox | EARS C1 | 2 | 97 |
+| Mpox | EARS C2 | 8 | 97 |
+| Mpox | EARS C3 | 14 | 97 |
+| Mpox | SARIMA residual | 1 | 88 |
 
 
 ## 7. Forecasting (RQ4)
@@ -132,7 +130,7 @@ I compared seven forecasting methods: a seasonal naive benchmark (the same week 
 
 ### Lassa fever
 
-The models were trained on confirmed cases. Each was tested over 55 forecast origins. One week ahead, the most accurate method was **SVR** with a MASE of 0.594 and an average error of 7.2 cases per week. The next best was Negative binomial (MASE 0.606), so the best method was 1.9% more accurate. For comparison, SARIMA scored 0.636 and the seasonal naive benchmark scored 1.109. 6 of the 7 methods beat the seasonal naive benchmark one week ahead.
+The models were trained on confirmed cases. Each was tested over 55 forecast origins. One week ahead, the most accurate method was **SVR** with a MASE of 0.590 and an average error of 7.1 cases per week. The next best was Negative binomial (MASE 0.606), so the best method was 2.5% more accurate. For comparison, SARIMA scored 0.635 and the seasonal naive benchmark scored 1.109. 6 of the 7 methods beat the seasonal naive benchmark one week ahead.
 
 ![MASE Lassa fever](figures/04_lassa_mase.png)
 
@@ -142,12 +140,12 @@ Table 7- Lassa fever: MASE by method and weeks ahead
 
 | Method | MASE 1 wk | MASE 2 wk | MASE 3 wk | MASE 4 wk |
 |---|---|---|---|---|
-| SVR | 0.594 | 0.685 | 0.722 | 0.792 |
-| Negative binomial | 0.606 | 0.722 | 0.763 | 0.808 |
-| SARIMA | 0.636 | 0.740 | 0.831 | 0.886 |
-| Random Forest | 0.651 | 0.742 | 0.765 | 0.700 |
-| Gradient Boosting | 0.665 | 0.715 | 0.753 | 0.788 |
-| XGBoost | 0.700 | 0.704 | 0.725 | 0.809 |
+| SVR | 0.590 | 0.681 | 0.714 | 0.784 |
+| Negative binomial | 0.606 | 0.723 | 0.764 | 0.810 |
+| SARIMA | 0.635 | 0.746 | 0.839 | 0.897 |
+| Random Forest | 0.647 | 0.705 | 0.715 | 0.680 |
+| Gradient Boosting | 0.659 | 0.683 | 0.752 | 0.800 |
+| XGBoost | 0.681 | 0.693 | 0.744 | 0.810 |
 | Seasonal naive | 1.109 | 1.117 | 1.138 | 1.142 |
 
 
@@ -157,12 +155,12 @@ Table 8- Lassa fever: one-week-ahead accuracy and Diebold-Mariano test against S
 
 | Method | MAE | RMSE | MASE | DM statistic | p-value |
 |---|---|---|---|---|---|
-| SVR | 7.153 | 9.289 | 0.594 | -1.282 | 0.205 |
-| Negative binomial | 7.294 | 9.656 | 0.606 | -1.054 | 0.297 |
-| Random Forest | 7.838 | 9.610 | 0.651 | -0.733 | 0.467 |
-| Gradient Boosting | 8.002 | 10.073 | 0.665 | -0.474 | 0.638 |
-| XGBoost | 8.421 | 10.386 | 0.700 | -0.268 | 0.790 |
-| Seasonal naive | 13.345 | 18.282 | 1.109 | 2.580 | 0.013 |
+| SVR | 7.106 | 9.253 | 0.590 | -1.338 | 0.186 |
+| Negative binomial | 7.289 | 9.640 | 0.606 | -1.086 | 0.282 |
+| Random Forest | 7.789 | 9.593 | 0.647 | -0.762 | 0.450 |
+| Gradient Boosting | 7.933 | 9.923 | 0.659 | -0.585 | 0.561 |
+| XGBoost | 8.194 | 10.211 | 0.681 | -0.397 | 0.693 |
+| Seasonal naive | 13.345 | 18.282 | 1.109 | 2.582 | 0.013 |
 
 
 ![Forecast Lassa fever](figures/05_lassa_forecast.png)
@@ -180,9 +178,9 @@ Table 9- Diseases without a forecast
 | Cholera | no weekly report since 24 Feb 2025, so a forecast would not be about the coming weeks |
 | Cerebrospinal meningitis | no weekly report since 31 Mar 2025, so a forecast would not be about the coming weeks |
 | Diphtheria | no weekly report since 12 Jan 2026, so a forecast would not be about the coming weeks |
-| Measles | no weekly report since 29 Dec 2025, so a forecast would not be about the coming weeks |
+| Measles | no weekly figures |
 | Mpox | no weekly report since 28 Oct 2024, so a forecast would not be about the coming weeks |
-| Yellow fever | no weekly report since 30 May 2022, so a forecast would not be about the coming weeks |
+| Yellow fever | no weekly figures |
 
 
 ## 8. Reproducibility
