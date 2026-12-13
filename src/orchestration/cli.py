@@ -307,7 +307,9 @@ def cmd_retract(args, settings) -> int:
 
     from src.storage.db import get_engine
 
-    prefixes = [p.strip() + "%" for p in args.reports.split(",") if p.strip()]
+    items = [p.strip() for p in args.reports.split(",") if p.strip()]
+    prefixes = [p + "%" for p in items if not p.startswith("sha:")]
+    shas = [p[4:] + "%" for p in items if p.startswith("sha:")]  # files with no stored figures, read again
     with get_engine(settings.database_url).begin() as conn:
         reports = conn.execute(text(
             """SELECT report_id, report_code, document_id FROM curated.dim_source_report
@@ -321,9 +323,14 @@ def cmd_retract(args, settings) -> int:
                 """UPDATE raw.documents SET processing_status = 'new',
                           status_reason = 'figures retracted: ' || :why WHERE document_id = ANY(:d)"""),
                 {"d": docs, "why": args.reason})
+        extra = conn.execute(text(
+            """UPDATE raw.documents SET processing_status = 'new', status_reason = 'queued to be read again: ' || :why
+                WHERE NOT is_synthetic AND sha256 LIKE ANY(:s)
+                  AND processing_status IN ('manual_queue', 'parse_failed')"""),
+            {"s": shas, "why": args.reason}).rowcount if shas else 0
     for r in reports:
         print(f"retracted {r['report_code']}")
-    print(f"{len(reports)} reports, {facts} figures removed, {len(docs)} files queued to be read again")
+    print(f"{len(reports)} reports, {facts} figures removed, {len(docs) + extra} files queued to be read again")
     return 0
 
 
@@ -460,7 +467,8 @@ def build_parser() -> argparse.ArgumentParser:
     rr.set_defaults(func=cmd_reread)
 
     rt = sub.add_parser("retract", help="remove figures from misread reports and read them again")
-    rt.add_argument("--reports", required=True, help="comma-separated report codes or prefixes")
+    rt.add_argument("--reports", required=True,
+                    help="comma-separated report codes or prefixes; 'sha:<prefix>' queues an unread file again")
     rt.add_argument("--reason", default="misread figures")
     rt.add_argument("--no-reread", action="store_true")
     rt.set_defaults(func=cmd_retract)
