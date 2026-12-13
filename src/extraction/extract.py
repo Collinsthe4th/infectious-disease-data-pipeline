@@ -183,7 +183,9 @@ def _apply_template(
         for name in template.text_readers:
             reader = {"key_indicators": lambda: text_readers.read_key_indicators(text, cls.epi_year, cls.epi_week),
                       "summary_blocks": lambda: text_readers.read_summary_blocks(text, cls.epi_year, cls.epi_week),
-                      "since_january": lambda: text_readers.read_since_january(text, cls.epi_year)}[name]
+                      "since_january": lambda: text_readers.read_since_january(text, cls.epi_year),
+                      "reporting_week_deaths": lambda: text_readers.read_reporting_week_deaths(text),
+                      "summary_cards": lambda: text_readers.read_summary_cards(text, cls.epi_year)}[name]
             for k, v in reader().items():
                 found.setdefault(k, v)
         if cls.period == "monthly":  # a monthly report's period figures are not weekly values

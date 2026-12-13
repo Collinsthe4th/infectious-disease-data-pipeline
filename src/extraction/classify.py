@@ -62,6 +62,13 @@ EPI_WEEK_YEAR_RE = re.compile(r"(?:epi[\s\-]*)?week\s*[:\-]?\s*(\d{1,2})\s*[,/ ]
 # "Epi week 01-12", "Epidemiological week 22-26": a report covering several weeks is dated to the last one
 WEEK_RANGE_RE = re.compile(r"(?:epi(?:demiological)?[\s\-]*)?wee?ks?\s*[:\-]?\s*(\d{1,2})\s*(?:–|—|-|to)\s*(\d{1,2})\b",
                            re.I)
+# The body's own statement of the current week: "Summary of current week (34)", "current week (Epi week 4, 2023)",
+# "Epi Week 34: 23 - 29 August 2021", or a key-indicator row "2023 Week 20 15 1 0 ... Current".
+CURRENT_WEEK_RES = (
+    re.compile(r"current\s*week\s*\(\s*(?:week\s*|epi[\s\-]*week\s*)?(\d{1,2})\b", re.I),
+    re.compile(r"epi[\s\-]*week\s*(\d{1,2})\s*:\s*\d{1,2}(?:st|nd|rd|th)?\s*(?:[-–—]|to)", re.I),
+    re.compile(r"\b20\d\d\s*week\s*(\d{1,2})\b(?!\s*[-–])[^A-Za-z]{0,60}current\b", re.I),
+)
 WER_RE = re.compile(r"weekly\s*epidemiological\s*report", re.I)
 SITREP_RE = re.compile(r"situation\s*report|sitrep|an\s*update\s*of|update\s*on", re.I)
 MONTHLY_RE = re.compile(r"monthly\s*sitrep|monthly\s*update|reporting\s*month|situation\s*report\s*" + _MONTH + r"\s*20\d\d|"
@@ -218,6 +225,13 @@ def classify(head_text: str, *, listing_title: str | None = None, disease_hint: 
             reference = reference or parse_single_date(text[:800])
             if reference:
                 epi_year = _year_for_week(epi_week, reference)
+    # NCDC sometimes leaves last week's number in the title block (or the serial number in the week field).
+    # When the body states a different current week AND the NCDC listing title gives that same week, the body wins.
+    if epi_week is not None and listing_title:
+        lw = EPI_WEEK_RE.search(listing_title)
+        body = next((int(m.group(1)) for rx in CURRENT_WEEK_RES if (m := rx.search(text[:2500]))), None)
+        if lw and body is not None and body != epi_week and body == int(lw.group(1)):
+            epi_week = body
     if epi_year is not None and epi_week is not None and not is_valid_week(epi_year, epi_week):
         pass  # kept so that rule 8 can quarantine it with a clear reason
 

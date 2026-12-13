@@ -102,8 +102,49 @@ def read_summary_blocks(text: str, epi_year: int, epi_week: int) -> dict:
 def read_since_january(text: str, epi_year: int) -> dict:
     """'a total of 1,746 suspected cases including 50 deaths (CFR = 2.9%) have been reported from
     eight states ... since the beginning of 2021'."""
-    m = re.search(rf"total\s+of\s+{NUM}\s+suspected\s+cases\s+including\s+{NUM}\s+deaths.{{0,400}}?"
-                  rf"since\s+the\s+beginning\s+of\s+(\d{{4}})", _squash(text), re.I)
+    # \s* rather than \s+: some 2021 cholera reports lose the spaces between words ("atotalof27,186suspectedcases")
+    m = re.search(rf"total\s*of\s*{NUM}\s*suspected\s*cases\s*including\s*{NUM}\s*deaths.{{0,400}}?"
+                  rf"since\s*the\s*beginning\s*of\s*(\d{{4}})", _squash(text), re.I)
     if m and int(m.group(3)) == epi_year:
         return {"cum_suspected": _n(m.group(1)), "cum_deaths": _n(m.group(2))}
     return {}
+
+
+def read_reporting_week_deaths(text: str) -> dict:
+    """Cholera 2021: 'In the reporting week, ... reported 650 suspected cases ... There were 7 deaths from ...'.
+    Only the highlights between 'reporting week' and the year-to-date summary are read."""
+    t = _squash(text)
+    start = re.search(r"in\s*the\s*reporting\s*week", t, re.I)
+    if not start:
+        return {}
+    end = re.search(r"epi[\s\-]*summary|since\s*the\s*beginning", t[start.end():], re.I)
+    block = t[start.end(): start.end() + (end.start() if end else 1500)]
+    m = re.search(rf"there\s*w(?:ere|as)\s*{NUM}\s*deaths?", block, re.I)
+    if m:
+        return {"deaths": _n(m.group(1))}
+    if re.search(r"there\s*w(?:ere|as)\s*no\s*deaths?", block, re.I):
+        return {"deaths": 0}
+    return {}
+
+
+def read_summary_cards(text: str, epi_year: int) -> dict:
+    """Year-to-date summary cards (yellow fever monthly reports), on the page headed
+    'CUMULATIVE FOR 1ST JANUARY - 30TH SEPTEMBER 2023'. The text layer gives each card as
+    '<count> <states> CONFIRMED STATE(S) WITH ...' and '<count> <states> DEATHS IN ...'.
+    Deaths are those among confirmed cases, as for the other diseases."""
+    t = _squash(text)
+    # (the heading's first year is sometimes a typo, e.g. 'CUMULATIVE FOR 1st JANUARY 2021 - 31st APRIL 2022')
+    head = re.search(rf"cumm?ulative\s*for\s*1\s*st\s*january\s*(?:20\d\d\s*)?[-–—]\s*\d{{1,2}}\s*(?:st|nd|rd|th)?\s*\w+\s*{epi_year}",
+                     t, re.I)
+    if not head:
+        return {}
+    page = t[head.end():]
+    out: dict = {}
+    states = r"\d{1,2}(?:\s*\+\s*FCT)?"
+    m = re.search(rf"{NUM}\s+{states}\s+CONFIRMED\s+STATES?\s+WITH", page)
+    if m:
+        out["cum_confirmed"] = _n(m.group(1))
+    m = re.search(rf"{NUM}\s+{states}\s+DEATHS\s+IN\s+STATES?\s+WITH", page)
+    if m:
+        out["cum_deaths"] = _n(m.group(1))
+    return out

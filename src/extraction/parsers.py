@@ -158,12 +158,32 @@ def _period_from_context(page_text: str, row: list[str], epi_year: int) -> str |
     return None
 
 
+VALUE_CELL_RE = re.compile(r"[\d,\s]*\d(?:\.\d+)?\s*%?|-")
+
+
+def _realign(fields, row):
+    """Some PDF tables come out with each number one or two cells away from its header (measles 2025-2026).
+    When a row has numbers under unlabelled columns, pair its numbers with the labelled columns in order, but only
+    if the counts agree and the CFR lands on a percentage."""
+    named = [f for f in fields if f in (*COUNT_FIELDS, "probable", "cfr")]
+    stray = any(cell and VALUE_CELL_RE.fullmatch(cell.strip()) and (i >= len(fields) or fields[i] is None)
+                for i, cell in enumerate(row))
+    if not stray:
+        return fields, row
+    cells = [c.strip() for c in row if c and VALUE_CELL_RE.fullmatch(c.strip())]
+    if len(cells) != len(named) or ("cfr" in named and not re.search(r"%|\.", cells[named.index("cfr")])):
+        return fields, row
+    return named, cells
+
+
 def _read_summary_rows(fields, weekly, cumulative, dash_is_zero) -> tuple[dict, list[str]]:
     values: dict = {}
     errors: list[str] = []
+    all_fields = fields
     for target, row in (("weekly", weekly), ("cumulative", cumulative)):
         if row is None:
             continue
+        fields, row = _realign(all_fields, row)
         for name, cell in zip(fields, row):
             if name in COUNT_FIELDS:
                 key = name if target == "weekly" else CUM_FIELD[name]
@@ -217,15 +237,24 @@ def _summary_from_year_week_rows(content: PdfContent, epi_year: int, epi_week: i
         if header_start is None:
             continue
         order = _field_order(" ".join(lines[header_start:header_start + 6]).lower())
+        window = " ".join(lines[max(0, header_start - 3):header_start + 6]).lower()
+        if (order[:1] != ["suspected"] or "deaths" not in order) and all(
+                w in window for w in ("suspect", "confirm", "death", "fatality")):
+            # the header cells wrap over several lines and come out scrambled; this key-indicator table
+            # always runs suspected, confirmed, deaths, CFR (mpox 2023)
+            order = ["suspected", "confirmed", "deaths", "cfr"]
         if len([f for f in order if f in COUNT_FIELDS]) < 2:
             continue
         weekly = cumulative = None
         for i, ln in enumerate(lines):
-            m = YEAR_WEEK_ROW_RE.match(ln)
+            m = YEAR_WEEK_ROW_RE.match(ln) or re.match(r"^\s*(20\d\d)\s+week\s*(\d{1,2})()\s*$", ln, re.I)
             if not m or int(m.group(1)) != epi_year or int(m.group(2)) != epi_week:
                 continue
-            context = " ".join(lines[i:i + 2]).lower()
             numbers = NUMBER_TOKEN_RE.findall(m.group(3))
+            span = 2
+            if not numbers and i + 1 < len(lines):  # the numbers can sit on the next line
+                numbers, span = NUMBER_TOKEN_RE.findall(lines[i + 1]), 3
+            context = " ".join(lines[i:i + span]).lower()
             if "cumulative" in context:
                 cumulative = cumulative or numbers
             elif "current" in context:

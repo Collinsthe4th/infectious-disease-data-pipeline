@@ -1,0 +1,43 @@
+name: Re-read check (dry run)
+
+# Reads every report again with the current parser and compares the national figures with the database,
+# without changing anything. Run it after a parser change, before re-reading reports for real.
+# Results are saved to the 'reread-check' branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [LASSA, OTHERS]
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python scripts/compare_reread.py reread-check ${{ matrix.group }}
+      - name: Save to the 'reread-check' branch
+        if: always()
+        run: |
+          git config user.name "Akagha Collins Chisom"
+          git config user.email "173009974+Collinsthe4th@users.noreply.github.com"
+          mv reread-check /tmp/rc
+          for attempt in 1 2 3 4 5; do
+            if git fetch -q origin reread-check; then git checkout -q -B reread-check FETCH_HEAD
+            else git checkout -q --orphan reread-check && git rm -rqf --cached . && git clean -fdxq -e .git; fi
+            mkdir -p reread-check && cp -r /tmp/rc/. reread-check/
+            git add -f reread-check
+            git commit -qm "Saved the re-read check (${{ matrix.group }})" || exit 0
+            git push -q origin reread-check && exit 0
+            sleep $((attempt * 7)); git reset -q --hard
+          done
+          exit 1

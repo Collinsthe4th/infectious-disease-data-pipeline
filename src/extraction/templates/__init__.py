@@ -25,7 +25,8 @@ class LayoutTemplate:
     read_summary: bool = True  # "Current week" / "<year> Cumulative" rows
     read_state_table: bool = True
     ocr_state_table: bool = False  # state table is a picture: read it with OCR (state_table_ocr)
-    text_readers: tuple[str, ...] = ()  # plain-text readers to try (text_readers.py): key_indicators, summary_blocks, since_january
+    text_readers: tuple[str, ...] = ()  # plain-text readers to try (text_readers.py): key_indicators, summary_blocks, since_january,
+    # reporting_week_deaths, summary_cards
     read_disease_rows: bool = False  # WER: one row per disease
     state_default_period: str | None = None  # period for state columns whose header has no period word
     allow_highlights: bool = True  # last resort: read figures from highlight sentences
@@ -64,7 +65,7 @@ TEMPLATES: tuple[LayoutTemplate, ...] = (
         valid_from=date(2021, 1, 1),
         valid_to=date(2022, 12, 31),
         verified=True,
-        text_readers=("summary_blocks", "since_january"),
+        text_readers=("summary_blocks", "since_january", "reporting_week_deaths"),
         notes="2021-2022 cholera reports: the text layer has no spaces, so sentences cannot be read, but the "
         "state table has explicit 'Reporting week N' and 'Cumulative' headers and a Total row. Checked against "
         "the week 25 2021 report (14,343 suspected, 325 deaths since January). 2022 monthly-format reports: "
@@ -90,6 +91,7 @@ TEMPLATES: tuple[LayoutTemplate, ...] = (
         diseases=tuple(code for code in DISEASES if code != "LASSA"),
         valid_from=date(2020, 1, 1),
         read_state_table=False,
+        text_readers=("summary_cards",),
         notes="National figures only until each disease's state table is verified. "
         "Header-word mapping shared by the other six situation reports. "
         "Confirm against each disease's PDFs (run the 'NCDC parse check' workflow).",
