@@ -11,10 +11,10 @@ DIPHTHERIA,parsed,14
 LASSA,ignored,127
 LASSA,manual_queue,82
 LASSA,parse_failed,6
-LASSA,parsed,272
+LASSA,parsed,274
 MEASLES,ignored,12
 MEASLES,manual_queue,20
-MEASLES,parsed,16
+MEASLES,parsed,17
 MPOX,ignored,23
 MPOX,manual_queue,8
 MPOX,parse_failed,4
