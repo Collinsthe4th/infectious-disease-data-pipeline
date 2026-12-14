@@ -1,12 +1,12 @@
 # Results
 
-> **Real NCDC data, as of 13 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
+> **Real NCDC data, as of 14 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
 
 This page is rebuilt automatically after every database load, so every number below comes from the database at the time of writing. The research questions (RQ1 to RQ4) are the ones in the thesis.
 
 ## 1. Data collected
 
-The pipeline downloaded 916 NCDC report files. It read 522 of them automatically, set aside 248 (mostly reports from before the 2021 to 2026 study period) and sent 132 to the manual queue because their layout could not be read with confidence. Table 1 shows what was stored for each disease. Lassa fever had the most complete record, with 240 weeks. This is because NCDC publishes a Lassa fever report almost every week, while the other diseases are reported in short runs during outbreaks or once a month.
+The pipeline downloaded 918 NCDC report files. It read 524 of them automatically, set aside 248 (mostly reports from before the 2021 to 2026 study period) and sent 132 to the manual queue because their layout could not be read with confidence. Table 1 shows what was stored for each disease. Lassa fever had the most complete record, with 242 weeks. This is because NCDC publishes a Lassa fever report almost every week, while the other diseases are reported in short runs during outbreaks or once a month.
 
 Table 1- National figures stored for each disease
 
@@ -15,7 +15,7 @@ Table 1- National figures stored for each disease
 | Cerebrospinal meningitis | 26 Jun 2023 | 31 Mar 2025 | 7 | yes |
 | Cholera | 29 Mar 2021 | 24 Feb 2025 | 73 | yes |
 | Diphtheria | 27 Nov 2023 | 12 Jan 2026 | 14 | yes |
-| Lassa fever | 04 Jan 2021 | 09 Nov 2026 | 240 | yes |
+| Lassa fever | 04 Jan 2021 | 23 Nov 2026 | 242 | yes |
 | Measles | 30 Jun 2025 | 26 Oct 2026 | 16 | year-to-date totals only |
 | Mpox | 23 May 2022 | 28 Oct 2024 | 104 | yes |
 | Yellow fever | 29 Mar 2021 | 26 May 2025 | 41 | year-to-date totals only |
@@ -23,12 +23,14 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 29 recorded runs, 25 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 31 recorded runs, 27 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 08:53 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 196 |
+| 2026-12-13 19:57 | daily_check | success | 2 | 39 | 39 | 0 | 0 | 0 | 170 |
 | 2026-12-13 19:37 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 142 |
 | 2026-12-13 19:24 | manual | success | 0 | 140 | 138 | 27 | 2 | 0 | 720 |
 | 2026-12-13 19:10 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 183 |
@@ -37,8 +39,6 @@ Table 2- The ten most recent pipeline runs
 | 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
 | 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
 | 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
-| 2026-12-08 16:48 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 80 |
-| 2026-12-07 16:59 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 232 |
 
 
 ## 3. Data quality
@@ -61,7 +61,7 @@ Table 4- Warnings on loaded rows
 
 | Warning | Rows |
 |---|---|
-| R12_COMPLETENESS | 6774 |
+| R12_COMPLETENESS | 6811 |
 | R07_STATE_SUM | 146 |
 | R06_CUM_DECREASE | 102 |
 | R05_CFR_MISMATCH | 27 |
@@ -94,7 +94,7 @@ Fig. 2- Lassa fever trend and seasonal pattern (STL). Source: Collins C. Akagha 
 
 ## 6. Outbreak alerts (RQ3)
 
-I ran the EARS C1, C2 and C3 checks (simple statistical tests from the US CDC's Early Aberration Reporting System that compare a week with the weeks before it) on every national series, and a SARIMA residual check on every series with more than two years of weekly data. Together they flagged 202 weeks out of 1,584 checks (Fig. 3).
+I ran the EARS C1, C2 and C3 checks (simple statistical tests from the US CDC's Early Aberration Reporting System that compare a week with the weeks before it) on every national series, and a SARIMA residual check on every series with more than two years of weekly data. Together they flagged 204 weeks out of 1,592 checks (Fig. 3).
 
 ![Alerts](figures/03_alerts_by_disease.png)
 
@@ -114,10 +114,10 @@ Table 6- Alert checks by disease and method
 | Diphtheria | EARS C1 | 3 | 12 |
 | Diphtheria | EARS C2 | 5 | 12 |
 | Diphtheria | EARS C3 | 8 | 12 |
-| Lassa fever | EARS C1 | 14 | 234 |
-| Lassa fever | EARS C2 | 28 | 232 |
-| Lassa fever | EARS C3 | 44 | 230 |
-| Lassa fever | SARIMA residual | 14 | 195 |
+| Lassa fever | EARS C1 | 14 | 236 |
+| Lassa fever | EARS C2 | 28 | 234 |
+| Lassa fever | EARS C3 | 46 | 232 |
+| Lassa fever | SARIMA residual | 14 | 197 |
 | Mpox | EARS C1 | 2 | 97 |
 | Mpox | EARS C2 | 8 | 97 |
 | Mpox | EARS C3 | 14 | 97 |
@@ -130,7 +130,7 @@ I compared seven forecasting methods: a seasonal naive benchmark (the same week 
 
 ### Lassa fever
 
-The models were trained on confirmed cases. Each was tested over 55 forecast origins. One week ahead, the most accurate method was **SVR** with a MASE of 0.590 and an average error of 7.1 cases per week. The next best was Negative binomial (MASE 0.606), so the best method was 2.5% more accurate. For comparison, SARIMA scored 0.635 and the seasonal naive benchmark scored 1.109. 6 of the 7 methods beat the seasonal naive benchmark one week ahead.
+The models were trained on confirmed cases. Each was tested over 55 forecast origins. One week ahead, the most accurate method was **SVR** with a MASE of 0.599 and an average error of 7.2 cases per week. The next best was Negative binomial (MASE 0.617), so the best method was 2.9% more accurate. For comparison, SARIMA scored 0.633 and the seasonal naive benchmark scored 1.115. 6 of the 7 methods beat the seasonal naive benchmark one week ahead.
 
 ![MASE Lassa fever](figures/04_lassa_mase.png)
 
@@ -140,13 +140,13 @@ Table 7- Lassa fever: MASE by method and weeks ahead
 
 | Method | MASE 1 wk | MASE 2 wk | MASE 3 wk | MASE 4 wk |
 |---|---|---|---|---|
-| SVR | 0.590 | 0.681 | 0.714 | 0.784 |
-| Negative binomial | 0.606 | 0.723 | 0.764 | 0.810 |
-| SARIMA | 0.635 | 0.746 | 0.839 | 0.897 |
-| Random Forest | 0.647 | 0.705 | 0.715 | 0.680 |
-| Gradient Boosting | 0.659 | 0.683 | 0.752 | 0.800 |
-| XGBoost | 0.681 | 0.693 | 0.744 | 0.810 |
-| Seasonal naive | 1.109 | 1.117 | 1.138 | 1.142 |
+| SVR | 0.599 | 0.684 | 0.718 | 0.793 |
+| Negative binomial | 0.617 | 0.735 | 0.774 | 0.824 |
+| SARIMA | 0.633 | 0.746 | 0.845 | 0.906 |
+| Random Forest | 0.651 | 0.743 | 0.758 | 0.697 |
+| Gradient Boosting | 0.660 | 0.687 | 0.748 | 0.807 |
+| XGBoost | 0.685 | 0.699 | 0.741 | 0.826 |
+| Seasonal naive | 1.115 | 1.118 | 1.132 | 1.150 |
 
 
 At the 5% level, the Diebold-Mariano test showed that Seasonal naive (p = 0.013) was significantly less accurate than SARIMA. For the other methods the difference from SARIMA could be due to chance, so I cannot say that any of them is truly better or worse than SARIMA.
@@ -155,12 +155,12 @@ Table 8- Lassa fever: one-week-ahead accuracy and Diebold-Mariano test against S
 
 | Method | MAE | RMSE | MASE | DM statistic | p-value |
 |---|---|---|---|---|---|
-| SVR | 7.106 | 9.253 | 0.590 | -1.338 | 0.186 |
-| Negative binomial | 7.289 | 9.640 | 0.606 | -1.086 | 0.282 |
-| Random Forest | 7.789 | 9.593 | 0.647 | -0.762 | 0.450 |
-| Gradient Boosting | 7.933 | 9.923 | 0.659 | -0.585 | 0.561 |
-| XGBoost | 8.194 | 10.211 | 0.681 | -0.397 | 0.693 |
-| Seasonal naive | 13.345 | 18.282 | 1.109 | 2.582 | 0.013 |
+| SVR | 7.164 | 9.269 | 0.599 | -1.293 | 0.201 |
+| Negative binomial | 7.375 | 9.664 | 0.617 | -1.020 | 0.312 |
+| Random Forest | 7.785 | 9.626 | 0.651 | -0.712 | 0.479 |
+| Gradient Boosting | 7.893 | 9.915 | 0.660 | -0.563 | 0.576 |
+| XGBoost | 8.195 | 10.211 | 0.685 | -0.368 | 0.714 |
+| Seasonal naive | 13.327 | 18.262 | 1.115 | 2.578 | 0.013 |
 
 
 ![Forecast Lassa fever](figures/05_lassa_forecast.png)
@@ -193,7 +193,7 @@ Table 10- Reproducibility check
 
 | Disease | Numbers identical | Largest MASE difference | Same ranking of methods | Same test results |
 |---|---|---|---|---|
-| Lassa fever | yes | 0.00% | yes | yes |
+| Lassa fever | no | 0.15% | yes | yes |
 
 
 Upon further testing, I re-ran the comparison on nine machines with six different processor models. On five of them (Intel Xeon Platinum 8370C and 8573C, Intel Xeon 6975P, and AMD EPYC 9V45 and 9V74) every number was identical. On the sixth (AMD EPYC 7763), Random Forest and Gradient Boosting gave slightly different numbers, because tiny rounding differences in the calculations can change where a decision tree splits. This changed MASE by at most 0.25% and did not change the ranking of the methods or the result of any Diebold-Mariano test. This means the conclusions can be reproduced on any machine, and the exact numbers on most processors.
