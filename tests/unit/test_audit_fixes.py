@@ -68,3 +68,17 @@ def test_cumulative_from_mid_year_is_not_year_to_date():
     assert not cumulative_is_calendar("Cumulative (Epi week 40 - 43 in 2023)", 2023)
     assert cumulative_is_calendar("Cumulative (Epi week 1 - 43 in 2023)", 2023)
     assert cumulative_is_calendar("2022 Cumulative (Week 7)", 2022)
+
+
+def test_daily_check_refreshes_analytics_only_after_new_figures():
+    import pytest
+    pytest.importorskip("sqlalchemy")
+    from src.orchestration.pipeline import RunContext, should_run_analytics
+    from src.storage.repository import RunStats
+    assert should_run_analytics("daily_check", 39) and not should_run_analytics("daily_check", 0)
+    assert should_run_analytics("weekly", 0)
+    # the counter that decides must survive the per-step flush that resets stats
+    ctx = RunContext(engine=None, settings=None, run_id=None, stats=RunStats())
+    ctx.rows_loaded += 39
+    ctx.stats = RunStats()
+    assert should_run_analytics("daily_check", ctx.rows_loaded)

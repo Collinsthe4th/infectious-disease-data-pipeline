@@ -49,6 +49,7 @@ class RunContext:
     run_id: uuid.UUID
     stats: repo.RunStats
     failures: int = 0
+    rows_loaded: int = 0  # figures stored this run; unlike stats, never reset by flush()
     # in-memory caches that save database round trips (they matter on a remote database)
     known_weeks: set = field(default_factory=set)
     latest_cumulative: dict = field(default_factory=dict)  # (disease, pcode, year) -> {cum_*, week_id}
@@ -387,6 +388,7 @@ def _load_report(ctx: RunContext, doc: dict, report: ReportExtraction, alias_map
                                                   "cum_deaths": row.get("cum_deaths"), "week_id": wid}
         repo.insert_flags(conn, ctx.run_id, report_id, result.flags)
         ctx.stats.rows_passed += len(result.passed)
+        ctx.rows_loaded += len(result.passed)
         ctx.stats.rows_warned += result.n_warned
         ctx.stats.revisions_detected += merged["revisions"]
 
@@ -458,6 +460,11 @@ def export_parquet(ctx: RunContext) -> Path | None:
 #  The whole run
 # =============================================================================
 
+def should_run_analytics(mode: str, rows_loaded: int) -> bool:
+    """A daily check refreshes the analytics only when it stored new figures; other runs always do."""
+    return mode != "daily_check" or rows_loaded > 0
+
+
 def run_pipeline(
     settings: Settings,
     *,
@@ -480,7 +487,7 @@ def run_pipeline(
         post_load(ctx)
         # A daily check skips the analytics when nothing new arrived. When it did load new figures, the
         # trends, alerts and forecasts are refreshed too, so they always match the data they describe.
-        if run_analytics_step and (mode != "daily_check" or ctx.stats.rows_passed > 0):
+        if run_analytics_step and should_run_analytics(mode, ctx.rows_loaded):
             analytics(ctx, forecast=forecast)
         export_parquet(ctx)
     except Exception as exc:
