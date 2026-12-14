@@ -23,12 +23,13 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 31 recorded runs, 27 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 32 recorded runs, 28 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 22:38 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 240 |
 | 2026-12-14 08:53 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 196 |
 | 2026-12-13 19:57 | daily_check | success | 2 | 39 | 39 | 0 | 0 | 0 | 170 |
 | 2026-12-13 19:37 | manual | success | 0 | 0 | 0 | 0 | 0 | 0 | 142 |
@@ -38,7 +39,6 @@ Table 2- The ten most recent pipeline runs
 | 2026-12-12 20:45 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 | 2026-12-11 21:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
 | 2026-12-10 20:55 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
-| 2026-12-09 18:59 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 82 |
 
 
 ## 3. Data quality
@@ -143,7 +143,7 @@ Table 7- Lassa fever: MASE by method and weeks ahead
 | SVR | 0.599 | 0.684 | 0.718 | 0.793 |
 | Negative binomial | 0.617 | 0.735 | 0.774 | 0.824 |
 | SARIMA | 0.633 | 0.746 | 0.845 | 0.906 |
-| Random Forest | 0.651 | 0.743 | 0.758 | 0.697 |
+| Random Forest | 0.652 | 0.743 | 0.758 | 0.696 |
 | Gradient Boosting | 0.660 | 0.687 | 0.748 | 0.807 |
 | XGBoost | 0.685 | 0.699 | 0.741 | 0.826 |
 | Seasonal naive | 1.115 | 1.118 | 1.132 | 1.150 |
@@ -155,9 +155,9 @@ Table 8- Lassa fever: one-week-ahead accuracy and Diebold-Mariano test against S
 
 | Method | MAE | RMSE | MASE | DM statistic | p-value |
 |---|---|---|---|---|---|
-| SVR | 7.164 | 9.269 | 0.599 | -1.293 | 0.201 |
+| SVR | 7.164 | 9.269 | 0.599 | -1.293 | 0.202 |
 | Negative binomial | 7.375 | 9.664 | 0.617 | -1.020 | 0.312 |
-| Random Forest | 7.785 | 9.626 | 0.651 | -0.712 | 0.479 |
+| Random Forest | 7.797 | 9.641 | 0.652 | -0.702 | 0.485 |
 | Gradient Boosting | 7.893 | 9.915 | 0.660 | -0.563 | 0.576 |
 | XGBoost | 8.195 | 10.211 | 0.685 | -0.368 | 0.714 |
 | Seasonal naive | 13.327 | 18.262 | 1.115 | 2.578 | 0.013 |
@@ -187,13 +187,13 @@ Table 9- Diseases without a forecast
 
 The forecasting results can be reproduced. Every method that uses randomness (Random Forest, Gradient Boosting and XGBoost) uses a fixed random seed (42), and the weekly figures the models were trained on are saved with this page in [`results/data`](data). The settings and the code version are saved in [`settings.json`](data/settings.json). Because NCDC revises its figures and the database is updated every week, a re-run on the live database can differ, but a re-run on the saved snapshot should give the same numbers.
 
-When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: AMD EPYC 9V74 80-Core Processor.
+When this page was built, I re-ran the full comparison from the snapshot without the database (`scripts/reproduce_results.py`) and compared the two accuracy tables (Table 10). The re-run used this processor: AMD EPYC 9V45 96-Core Processor.
 
 Table 10- Reproducibility check
 
 | Disease | Numbers identical | Largest MASE difference | Same ranking of methods | Same test results |
 |---|---|---|---|---|
-| Lassa fever | no | 0.15% | yes | yes |
+| Lassa fever | yes | 0.00% | yes | yes |
 
 
 Upon further testing, I re-ran the comparison on nine machines with six different processor models. On five of them (Intel Xeon Platinum 8370C and 8573C, Intel Xeon 6975P, and AMD EPYC 9V45 and 9V74) every number was identical. On the sixth (AMD EPYC 7763), Random Forest and Gradient Boosting gave slightly different numbers, because tiny rounding differences in the calculations can change where a decision tree splits. This changed MASE by at most 0.25% and did not change the ranking of the methods or the result of any Diebold-Mariano test. This means the conclusions can be reproduced on any machine, and the exact numbers on most processors.
