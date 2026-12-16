@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
-  "code_version": "eef04e4e6021",
-  "processor": "AMD EPYC 9V45 96-Core Processor",
+  "code_version": "4c9b4b7055b8",
+  "processor": "Intel(R) Xeon(R) 6975P-C",
   "diseases": {
     "LASSA": {
       "reproduced": true,
