@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
-  "code_version": "56eceebe8ac2",
-  "processor": "Intel(R) Xeon(R) 6975P-C",
+  "code_version": "90acd2d3c575",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
       "reproduced": true,
