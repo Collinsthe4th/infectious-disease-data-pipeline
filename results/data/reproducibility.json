@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-21",
-  "code_version": "5b7b587263c4",
+  "code_version": "a510138fd303",
   "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
