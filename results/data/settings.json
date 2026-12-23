@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-21",
-  "code_version": "a510138fd303",
+  "as_of": "2026-12-23",
+  "code_version": "41a148580fa3",
   "settings": {
     "forecast_horizons": 4,
     "evaluation_weeks": 52,
