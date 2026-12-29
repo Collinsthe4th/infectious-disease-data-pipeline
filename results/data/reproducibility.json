@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-28",
-  "code_version": "1e2c2b335a94",
-  "processor": "Intel(R) Xeon(R) 6975P-C",
+  "as_of": "2026-12-29",
+  "code_version": "bb3e9563e993",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
       "reproduced": true,
       "identical": true,
       "measure": "confirmed",
       "rows_compared": 48,
-      "largest_relative_difference": 4.147569298223952e-15,
-      "largest_mase_difference": 4.147569298223952e-15,
+      "largest_relative_difference": 4.508768609598818e-15,
+      "largest_mase_difference": 2.457113929529022e-15,
       "same_ranking": true,
       "same_test_decisions": true,
-      "weeks_used": 309
+      "weeks_used": 310
     }
   }
 }
