@@ -1,6 +1,6 @@
 # Results
 
-> **Real NCDC data, as of 29 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
+> **Real NCDC data, as of 30 December 2026.** All figures were read automatically from the situation reports of the Nigeria Centre for Disease Control and Prevention (NCDC) and checked by the pipeline's validation rules. The four most recent weeks may still be revised by later reports. No synthetic (demo) data is included.
 
 This page is rebuilt automatically after every database load, so every number below comes from the database at the time of writing. The research questions (RQ1 to RQ4) are the ones in the thesis.
 
@@ -23,12 +23,13 @@ Table 1- National figures stored for each disease
 
 ## 2. Pipeline runs (RQ1)
 
-Out of 47 recorded runs, 43 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
+Out of 48 recorded runs, 44 finished successfully, 4 finished partly (the run completed but at least one report could not be read or loaded) and 0 failed. A partial run still saves everything it could read, and the reports it could not read are listed for review.
 
 Table 2- The ten most recent pipeline runs
 
 | Started (UTC) | Type | Status | New files | Rows read | Rows loaded | Rows flagged | Rows held back | Revisions | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-30 12:51 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
 | 2026-12-29 13:33 | daily_check | success | 1 | 38 | 38 | 0 | 0 | 0 | 263 |
 | 2026-12-28 14:16 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 187 |
 | 2026-12-27 11:49 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 85 |
@@ -38,7 +39,6 @@ Table 2- The ten most recent pipeline runs
 | 2026-12-23 12:20 | daily_check | success | 2 | 76 | 38 | 1 | 38 | 0 | 332 |
 | 2026-12-22 12:44 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
 | 2026-12-21 12:58 | scheduled | success | 0 | 0 | 0 | 0 | 0 | 0 | 217 |
-| 2026-12-20 10:51 | daily_check | success | 0 | 0 | 0 | 0 | 0 | 0 | 81 |
 
 
 ## 3. Data quality
