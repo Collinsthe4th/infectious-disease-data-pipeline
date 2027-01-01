@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-29",
-  "code_version": "6b93b91861c0",
-  "processor": "AMD EPYC 7763 64-Core Processor",
+  "code_version": "4c70d8ca22d1",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
   "diseases": {
     "LASSA": {
       "reproduced": true,
-      "identical": false,
+      "identical": true,
       "measure": "confirmed",
       "rows_compared": 48,
-      "largest_relative_difference": 0.0052920784589170254,
-      "largest_mase_difference": 0.0005478773816398371,
+      "largest_relative_difference": 4.508768609598818e-15,
+      "largest_mase_difference": 2.457113929529022e-15,
       "same_ranking": true,
       "same_test_decisions": true,
       "weeks_used": 310
